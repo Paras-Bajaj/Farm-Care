@@ -30,15 +30,16 @@ from google import genai
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-
+from dotenv import load_dotenv
+load_dotenv()
 # Fix SSL certificate error
 ssl._create_default_https_context = ssl._create_unverified_context
 
 # ============================================
 # EMAIL CONFIGURATION
 # ============================================
-SMTP_EMAIL = "parasbajaj493@gmail.com"
-SMTP_PASSWORD = "hdowceieaylxbmpw"
+SMTP_EMAIL = os.getenv("SMTP_EMAIL", "your-email-here")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "your-password-here")
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 587
 EMAIL_ENABLED = True
@@ -96,7 +97,7 @@ def verify_password(password: str, hashed: str) -> bool:
 # ============================================
 # GEMINI AI CONFIGURATION
 # ============================================
-GEMINI_API_KEY = "AQ.Ab8RN6L9Y2uBvb9sUJAbrsall-sfx6izR0TsavS1s3kMiw_jAA"
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "your-key-here")
 client = genai.Client(api_key=GEMINI_API_KEY)
 
 FARMING_SYSTEM_PROMPT = """You are a bilingual agricultural expert assistant for farmers.
