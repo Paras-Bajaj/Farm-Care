@@ -27,6 +27,7 @@ import re
 import ssl
 import keras
 from google import genai
+from google.genai import types
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -98,7 +99,7 @@ def verify_password(password: str, hashed: str) -> bool:
 # GEMINI AI CONFIGURATION
 # ============================================
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "your-key-here")
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(api_version="v1beta"))
 
 FARMING_SYSTEM_PROMPT = """You are a bilingual agricultural expert assistant for farmers.
 
